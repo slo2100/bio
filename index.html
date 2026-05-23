@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heart & Lungs — Biology Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #C8382A; --red-light: #F9EDED; --red-mid: #E8634F;
+  --blue: #1D5FAD; --blue-light: #E8F1FB; --blue-mid: #4D8DD4;
+  --teal: #0F7B6C; --teal-light: #E4F5F2;
+  --amber: #B05E0B; --amber-light: #FEF3E2;
+  --purple: #5B3FA6; --purple-light: #EEE9FA;
+  --ink: #1A1A1A; --ink-2: #4A4A4A; --ink-3: #7A7A7A;
+  --bg: #F7F4EF; --bg-card: #FFFFFF; --border: rgba(0,0,0,0.08);
+  --shadow: 0 2px 16px rgba(0,0,0,0.07);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.7; overflow-x: hidden; }
+
+/* HERO */
+.hero { background: var(--ink); color: white; padding: 4rem 2rem 5rem; text-align: center; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 60%, #C8382A22 0%, transparent 60%), radial-gradient(ellipse at 70% 40%, #1D5FAD22 0%, transparent 60%); }
+.hero-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 1rem; position: relative; }
+.hero h1 { font-family: 'Fraunces', serif; font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 300; line-height: 1.1; margin-bottom: 1.25rem; position: relative; }
+.hero h1 em { font-style: italic; color: #E8634F; }
+.hero p { font-size: 1.05rem; color: rgba(255,255,255,0.65); max-width: 500px; margin: 0 auto 2rem; position: relative; }
+.hero-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; position: relative; }
+.chip { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.75); padding: 6px 14px; border-radius: 100px; font-size: 12px; cursor: pointer; transition: all .2s; text-decoration: none; }
+.chip:hover { background: rgba(255,255,255,0.18); color: white; }
+
+/* NAV */
+.sticky-nav { position: sticky; top: 0; z-index: 100; background: rgba(247,244,239,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: .6rem 2rem; display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; }
+.sticky-nav::-webkit-scrollbar { display: none; }
+.nav-item { flex-shrink: 0; padding: 7px 14px; font-size: 13px; font-weight: 500; color: var(--ink-3); cursor: pointer; border-radius: 6px; transition: all .2s; white-space: nowrap; }
+.nav-item:hover { color: var(--ink); background: rgba(0,0,0,0.04); }
+.nav-item.active { color: var(--red); background: var(--red-light); }
+
+/* LAYOUT */
+.container { max-width: 860px; margin: 0 auto; padding: 0 1.5rem; }
+.section { padding: 3.5rem 0 2rem; scroll-margin-top: 50px; }
+.section-label { font-size: 10px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-3); margin-bottom: .5rem; }
+.section h2 { font-family: 'Fraunces', serif; font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 300; line-height: 1.2; margin-bottom: .75rem; }
+.section h2 em { font-style: italic; color: var(--red); }
+.lead { font-size: 1.05rem; color: var(--ink-2); max-width: 640px; margin-bottom: 2rem; line-height: 1.75; }
+.divider { height: 1px; background: var(--border); margin: 3rem 0 0; }
+
+/* CARDS */
+.card-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin: 1.5rem 0; }
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; box-shadow: var(--shadow); }
+.card-icon { font-size: 1.8rem; margin-bottom: .6rem; }
+.card-title { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: .25rem; }
+.card-body { font-size: 13px; color: var(--ink-3); line-height: 1.55; }
+.card.red { border-top: 3px solid var(--red); }
+.card.blue { border-top: 3px solid var(--blue); }
+.card.teal { border-top: 3px solid var(--teal); }
+.card.amber { border-top: 3px solid var(--amber); }
+.card.purple { border-top: 3px solid var(--purple); }
+
+/* CALLOUT */
+.callout { border-radius: 14px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; display: flex; gap: 1rem; align-items: flex-start; }
+.callout.red { background: var(--red-light); border-left: 4px solid var(--red); }
+.callout.blue { background: var(--blue-light); border-left: 4px solid var(--blue); }
+.callout.teal { background: var(--teal-light); border-left: 4px solid var(--teal); }
+.callout.amber { background: var(--amber-light); border-left: 4px solid var(--amber); }
+.callout.purple { background: var(--purple-light); border-left: 4px solid var(--purple); }
+.callout-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+.callout-text strong { font-weight: 500; font-size: 14px; display: block; margin-bottom: 3px; }
+.callout-text span { font-size: 13px; color: var(--ink-2); line-height: 1.6; }
+
+/* DIAGRAMS */
+.diagram-wrap { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin: 1.5rem 0; box-shadow: var(--shadow); }
+.diagram-caption { padding: .75rem 1.25rem; font-size: 12px; color: var(--ink-3); border-top: 1px solid var(--border); background: rgba(0,0,0,0.015); }
+
+/* STEPPER */
+.stepper { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); margin: 1.5rem 0; }
+.stepper-header { padding: 1.25rem 1.5rem .5rem; border-bottom: 1px solid var(--border); }
+.stepper-title { font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 300; color: var(--ink); }
+.stepper-body { padding: 1.5rem; min-height: 190px; }
+.step-panel { display: none; }
+.step-panel.active { display: block; }
+.step-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; font-size: 12px; font-weight: 500; margin-bottom: .75rem; }
+.step-num.red { background: var(--red-light); color: var(--red); }
+.step-num.blue { background: var(--blue-light); color: var(--blue); }
+.step-num.teal { background: var(--teal-light); color: var(--teal); }
+.step-num.purple { background: var(--purple-light); color: var(--purple); }
+.step-panel h4 { font-size: 16px; font-weight: 500; margin-bottom: .5rem; }
+.step-panel p { font-size: 14px; color: var(--ink-2); line-height: 1.7; }
+.step-panel .analogy { margin-top: .75rem; font-size: 13px; background: var(--amber-light); border-radius: 8px; padding: .6rem .9rem; color: var(--amber); }
+.stepper-footer { padding: .9rem 1.5rem; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: rgba(0,0,0,0.015); }
+.stepper-dots { display: flex; gap: 7px; }
+.sdot { width: 8px; height: 8px; border-radius: 50%; background: #D0CEC8; transition: background .2s, transform .2s; cursor: pointer; }
+.sdot.active { background: var(--red); transform: scale(1.25); }
+.step-btns { display: flex; gap: 8px; }
+.step-btn { background: none; border: 1px solid var(--border); border-radius: 8px; padding: 6px 16px; font-size: 13px; font-family: 'DM Sans', sans-serif; cursor: pointer; color: var(--ink); transition: all .15s; }
+.step-btn:hover { background: rgba(0,0,0,0.04); }
+.step-btn.primary { background: var(--red); border-color: var(--red); color: white; }
+.step-btn.primary:hover { background: #a82e22; }
+
+/* TABLE */
+.compare-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 1.25rem 0; }
+.compare-table th { text-align: left; padding: .75rem 1rem; font-weight: 500; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); border-bottom: 1px solid var(--border); }
+.compare-table td { padding: .7rem 1rem; border-bottom: 1px solid var(--border); color: var(--ink-2); vertical-align: top; }
+.compare-table tr:last-child td { border-bottom: none; }
+.compare-table tr:hover td { background: rgba(0,0,0,0.015); }
+.compare-table .row-label { font-weight: 500; color: var(--ink); }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 100px; font-size: 11px; font-weight: 500; }
+.badge.red { background: var(--red-light); color: var(--red); }
+.badge.blue { background: var(--blue-light); color: var(--blue); }
+.badge.teal { background: var(--teal-light); color: var(--teal); }
+.badge.amber { background: var(--amber-light); color: var(--amber); }
+
+/* CO2 TRANSPORT TABLE */
+.co2-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 1rem 0; border-radius: 12px; overflow: hidden; }
+.co2-table th { background: var(--ink); color: white; padding: .65rem 1rem; font-size: 12px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; text-align: left; }
+.co2-table td { padding: .7rem 1rem; border-bottom: 1px solid var(--border); }
+.co2-table tr:last-child td { border-bottom: none; }
+.co2-table tr:nth-child(even) td { background: rgba(0,0,0,0.015); }
+.pct-bar { height: 8px; border-radius: 4px; background: var(--border); margin-top: 4px; overflow: hidden; }
+.pct-fill { height: 100%; border-radius: 4px; }
+
+/* QUIZ */
+.quiz-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; box-shadow: var(--shadow); margin: 1.5rem 0; }
+.quiz-q { font-size: 15px; font-weight: 500; margin-bottom: 1rem; line-height: 1.5; }
+.quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.qbtn { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; font-size: 13px; font-family: 'DM Sans', sans-serif; color: var(--ink); cursor: pointer; text-align: left; transition: all .15s; line-height: 1.4; }
+.qbtn:hover:not(:disabled) { border-color: rgba(0,0,0,0.2); background: white; }
+.qbtn.correct { background: var(--teal-light); border-color: var(--teal); color: var(--teal); }
+.qbtn.wrong { background: var(--red-light); border-color: var(--red); color: var(--red); }
+.quiz-feedback { margin-top: .75rem; font-size: 13px; padding: .7rem 1rem; border-radius: 8px; display: none; line-height: 1.6; }
+.quiz-feedback.show { display: block; }
+.quiz-feedback.ok { background: var(--teal-light); color: var(--teal); }
+.quiz-feedback.no { background: var(--red-light); color: var(--red); }
+.quiz-next { margin-top: .75rem; font-size: 13px; font-family: 'DM Sans', sans-serif; background: var(--ink); color: white; border: none; border-radius: 8px; padding: 8px 18px; cursor: pointer; display: none; transition: background .15s; }
+.quiz-next:hover { background: #333; }
+.quiz-score { text-align: center; padding: 1.5rem; }
+.quiz-score .score-num { font-family: 'Fraunces', serif; font-size: 3.5rem; font-weight: 300; }
+.quiz-score p { font-size: 14px; color: var(--ink-3); }
+.quiz-retry { background: var(--red); color: white; border: none; border-radius: 10px; padding: 10px 24px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; margin-top: 1rem; }
+
+/* ANIMATIONS */
+@keyframes heartbeat { 0%,100%{transform:scale(1)} 15%{transform:scale(1.08)} 30%{transform:scale(1)} 45%{transform:scale(1.05)} 60%{transform:scale(1)} }
+@keyframes flow-anim { to { stroke-dashoffset: -28; } }
+@keyframes breathe { 0%,100%{transform:scaleX(1) scaleY(1)} 50%{transform:scaleX(1.06) scaleY(1.09)} }
+.heart-anim { animation: heartbeat 1.3s ease-in-out infinite; transform-origin: 310px 195px; }
+.blood-flow { stroke-dasharray: 12 7; animation: flow-anim 1.1s linear infinite; }
+.lung-breathe { animation: breathe 3.5s ease-in-out infinite; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) { .heart-anim, .blood-flow, .lung-breathe { animation: none; } }
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* GLOSSARY */
+.glossary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-top: 1.25rem; }
+.glossary-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; }
+.glossary-item dt { font-weight: 500; font-size: 14px; margin-bottom: 3px; color: var(--ink); }
+.glossary-item dd { font-size: 13px; color: var(--ink-3); }
+
+/* FOOTER */
+.footer { padding: 3rem 2rem; text-align: center; border-top: 1px solid var(--border); margin-top: 4rem; }
+.footer p { font-size: 12px; color: var(--ink-3); }
+
+@media (max-width: 600px) {
+  .quiz-options { grid-template-columns: 1fr; }
+  .card-row { grid-template-columns: 1fr 1fr; }
+  .hero h1 { font-size: 2.4rem; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="hero-eyebrow">Biology Concepts &amp; Applications 10e · Starr, Evers &amp; Starr · Chapters 33 &amp; 35</p>
+  <h1>Heart, Blood &amp;<br><em>Breathing</em></h1>
+  <p>An interactive guide to the circulatory and respiratory systems — built from your textbook.</p>
+  <div class="hero-chips">
+    <a href="#overview" class="chip">Overview</a>
+    <a href="#heart" class="chip">❤️ Heart Anatomy</a>
+    <a href="#cardiac-cycle" class="chip">🔄 Cardiac Cycle</a>
+    <a href="#blood" class="chip">🩸 Blood</a>
+    <a href="#immunity" class="chip">🛡️ Adaptive Immunity</a>
+    <a href="#blood-journey" class="chip">🗺️ Blood's Journey</a>
+    <a href="#vessels" class="chip">🫀 Vessels</a>
+    <a href="#lungs" class="chip">🫁 Lungs</a>
+    <a href="#breathing" class="chip">💨 Breathing</a>
+    <a href="#gas-exchange" class="chip">🔬 Gas Exchange</a>
+    <a href="#co2" class="chip">💨 CO₂ Transport</a>
+    <a href="#together" class="chip">🔗 Together</a>
+    <a href="#glossary" class="chip">📖 Glossary</a>
+    <a href="#quiz" class="chip">✏️ Quiz</a>
+  </div>
+</header>
+
+<nav class="sticky-nav" id="sticky-nav">
+  <div class="nav-item active" onclick="scrollTo('overview')">Overview</div>
+  <div class="nav-item" onclick="scrollTo('heart')">Heart</div>
+  <div class="nav-item" onclick="scrollTo('cardiac-cycle')">Cardiac Cycle</div>
+  <div class="nav-item" onclick="scrollTo('blood')">Blood</div>
+  <div class="nav-item" onclick="scrollTo('immunity')">Immunity</div>
+  <div class="nav-item" onclick="scrollTo('blood-journey')">Journey</div>
+  <div class="nav-item" onclick="scrollTo('vessels')">Vessels</div>
+  <div class="nav-item" onclick="scrollTo('lungs')">Lungs</div>
+  <div class="nav-item" onclick="scrollTo('breathing')">Breathing</div>
+  <div class="nav-item" onclick="scrollTo('gas-exchange')">Gas Exchange</div>
+  <div class="nav-item" onclick="scrollTo('co2')">CO₂ Transport</div>
+  <div class="nav-item" onclick="scrollTo('together')">Together</div>
+  <div class="nav-item" onclick="scrollTo('glossary')">Glossary</div>
+  <div class="nav-item" onclick="scrollTo('quiz')">Quiz</div>
+</nav>
+
+<main class="container">
+
+<!-- ══ SECTION 1: OVERVIEW ══ -->
+<section class="section reveal" id="overview">
+  <p class="section-label">Section 1 · Overview</p>
+  <h2>The Big <em>Picture</em></h2>
+  <p class="lead">Your body has trillions of cells. Every one needs oxygen and nutrients — and a way to dispose of waste. Two organ systems work as an inseparable pair to make this happen.</p>
+  <div class="card-row">
+    <div class="card red">
+      <div class="card-icon">❤️</div>
+      <div class="card-title">Circulatory System (Ch. 33)</div>
+      <div class="card-body">Heart, blood vessels, and blood. Pumps oxygenated blood to every cell and returns CO₂-carrying blood to the lungs.</div>
+    </div>
+    <div class="card blue">
+      <div class="card-icon">🫁</div>
+      <div class="card-title">Respiratory System (Ch. 35)</div>
+      <div class="card-body">Lungs and airways. Supplies O₂ to the blood and expels CO₂ — renewing the blood with each breath.</div>
+    </div>
+    <div class="card teal">
+      <div class="card-icon">🔗</div>
+      <div class="card-title">Why They're Linked</div>
+      <div class="card-body">A circulatory system facilitates the movement of gases between the two sites of gas exchange — the lungs and body tissues.</div>
+    </div>
+  </div>
+  <div class="callout red">
+    <span class="callout-icon">💡</span>
+    <div class="callout-text">
+      <strong>Think of it like a city delivery system</strong>
+      <span>The heart is the pump. Arteries are highways out. Veins are return roads. Capillaries are local streets reaching every "house" (cell). The lungs are the depot where trucks re-load with fresh oxygen and drop off CO₂ waste.</span>
+    </div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ══ SECTION 2: HEART ANATOMY ══ -->
+<section class="section reveal" id="heart">
+  <p class="section-label">Section 2 · Ch. 33.3</p>
+  <h2>Inside the <em>Heart</em></h2>
+  <p class="lead">The human heart is about the size of two clasped hands, located between the lungs beneath the breastbone. It is a double pump — right side handles deoxygenated blood, left side handles oxygenated blood.</p>
+
+  <div class="diagram-wrap">
+    <svg width="100%" viewBox="0 0 680 370" role="img">
+      <title>Heart anatomy diagram with four chambers and four valves</title>
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+      <!-- Pericardium -->
+      <ellipse cx="310" cy="200" rx="175" ry="160" fill="#F2EDE6" stroke="#C0B8A8" stroke-width="1" stroke-dasharray="4 3"/>
+      <text x="400" y="50" font-family="DM Sans, sans-serif" font-size="11" fill="#9A9080" font-style="italic">pericardium</text>
+
+      <g class="heart-anim">
+        <!-- Right side chambers (blue) -->
+        <rect x="168" y="95" width="118" height="100" rx="18" fill="#BEDAF5" stroke="#4D8DD4" stroke-width="1.5"/>
+        <rect x="175" y="203" width="110" height="112" rx="18" fill="#93C3EE" stroke="#4D8DD4" stroke-width="1.5"/>
+        <!-- Left side chambers (red) -->
+        <rect x="320" y="95" width="118" height="100" rx="18" fill="#F5BDB5" stroke="#D85A30" stroke-width="1.5"/>
+        <rect x="321" y="203" width="110" height="112" rx="18" fill="#EE9B8C" stroke="#C8382A" stroke-width="1.5"/>
+        <!-- Septum -->
+        <rect x="280" y="88" width="18" height="236" rx="5" fill="#BEB5A5" stroke="#A09890" stroke-width="0.5"/>
+      </g>
+
+      <!-- AV Valves -->
+      <line x1="193" y1="197" x2="268" y2="197" stroke="#1D5FAD" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="335" y1="197" x2="409" y2="197" stroke="#C8382A" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="230" y="193" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#1D5FAD" font-weight="500">right AV valve</text>
+      <text x="230" y="203" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#1D5FAD">(tricuspid)</text>
+      <text x="372" y="193" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#C8382A" font-weight="500">left AV valve</text>
+      <text x="372" y="203" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#C8382A">(mitral)</text>
+
+      <!-- Semilunar valves top -->
+      <ellipse cx="222" cy="92" rx="18" ry="7" fill="#BEDAF5" stroke="#4D8DD4" stroke-width="1.5"/>
+      <text x="222" y="76" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#1D5FAD" font-weight="500">pulmonary</text>
+      <text x="222" y="88" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#1D5FAD">valve</text>
+      <ellipse cx="378" cy="92" rx="18" ry="7" fill="#F5BDB5" stroke="#C8382A" stroke-width="1.5"/>
+      <text x="378" y="76" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#C8382A" font-weight="500">aortic</text>
+      <text x="378" y="88" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#C8382A">valve</text>
+
+      <!-- Chamber labels -->
+      <text x="226" y="138" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" fill="#0C4480" font-weight="500">Right Atrium</text>
+      <text x="226" y="154" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#1D5FAD">receives from body</text>
+      <text x="230" y="255" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" fill="#0C4480" font-weight="500">Right Ventricle</text>
+      <text x="230" y="271" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#1D5FAD">pumps to lungs</text>
+      <text x="379" y="138" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" fill="#7A1E11" font-weight="500">Left Atrium</text>
+      <text x="379" y="154" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#C8382A">receives from lungs</text>
+      <text x="376" y="255" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" fill="#7A1E11" font-weight="500">Left Ventricle</text>
+      <text x="376" y="271" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#C8382A">pumps to body (thicker wall)</text>
+
+      <!-- Flow arrows -->
+      <path class="blood-flow" d="M226 92 Q226 55 258 44 Q285 36 295 48" fill="none" stroke="#4D8DD4" stroke-width="2.5" marker-end="url(#arr)"/>
+      <path class="blood-flow" d="M175 310 Q140 320 125 300 Q105 278 128 258 Q145 242 170 250" fill="none" stroke="#4D8DD4" stroke-width="2" marker-end="url(#arr)" style="animation-delay:.5s"/>
+      <path class="blood-flow" d="M378 92 Q378 55 358 44 Q335 36 325 48" fill="none" stroke="#D85A30" stroke-width="2.5" marker-end="url(#arr)" style="animation-delay:.3s"/>
+      <path class="blood-flow" d="M430 310 Q462 322 478 298 Q500 265 478 244 Q460 228 440 242" fill="none" stroke="#D85A30" stroke-width="2" marker-end="url(#arr)" style="animation-delay:.7s"/>
+
+      <!-- SA node indicator -->
+      <circle cx="172" cy="118" r="7" fill="#FEF3E2" stroke="#B05E0B" stroke-width="1.5"/>
+      <text x="128" y="112" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#B05E0B" font-weight="500">SA node</text>
+      <text x="128" y="124" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#B05E0B">(pacemaker)</text>
+      <line x1="143" y1="118" x2="164" y2="118" stroke="#B05E0B" stroke-width="1" stroke-dasharray="3 2"/>
+
+      <!-- AV node indicator -->
+      <circle cx="278" cy="196" r="6" fill="#FEF3E2" stroke="#B05E0B" stroke-width="1.5"/>
+      <text x="240" y="220" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#B05E0B" font-weight="500">AV node</text>
+      <line x1="250" y1="216" x2="274" y2="200" stroke="#B05E0B" stroke-width="1" stroke-dasharray="3 2"/>
+
+      <!-- External labels -->
+      <text x="285" y="29" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#1D5FAD" font-weight="500">→ Pulmonary arteries (to lungs)</text>
+      <text x="380" y="29" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#C8382A" font-weight="500">← Aorta / Pulmonary veins (from lungs)</text>
+      <text x="103" y="290" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#1D5FAD" font-weight="500">← Venae cavae</text>
+      <text x="505" y="290" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#C8382A" font-weight="500">→ Aorta (to body)</text>
+
+      <!-- Legend -->
+      <rect x="545" y="140" width="12" height="12" rx="3" fill="#93C3EE" stroke="#4D8DD4" stroke-width="1"/>
+      <text x="562" y="151" font-family="DM Sans, sans-serif" font-size="11" fill="#1D5FAD">O₂-poor blood</text>
+      <rect x="545" y="162" width="12" height="12" rx="3" fill="#EE9B8C" stroke="#C8382A" stroke-width="1"/>
+      <text x="562" y="173" font-family="DM Sans, sans-serif" font-size="11" fill="#C8382A">O₂-rich blood</text>
+    </svg>
+    <p class="diagram-caption">❤️ All four chambers and all four valves shown. SA node (pacemaker) in the right atrium wall. AV node at the junction between atria and ventricles.</p>
+  </div>
+
+  <div class="card-row">
+    <div class="card blue">
+      <div class="card-title">Atria (×2) — Receivers</div>
+      <div class="card-body">Receive incoming blood from veins. Thin-walled — only squeeze blood into ventricles below.</div>
+    </div>
+    <div class="card red">
+      <div class="card-title">Ventricles (×2) — Pumpers</div>
+      <div class="card-body">Pump blood out into arteries. Thicker walls. Left ventricle is most muscular — pumps through the entire systemic circuit.</div>
+    </div>
+    <div class="card teal">
+      <div class="card-title">AV Valves (×2)</div>
+      <div class="card-body">Between atrium and ventricle on each side. Right = tricuspid. Left = mitral. Prevent backward flow into atria.</div>
+    </div>
+    <div class="card amber">
+      <div class="card-title">Semilunar Valves (×2)</div>
+      <div class="card-body">Pulmonary valve (to lungs) and aortic valve (to body). Control blood flow out of ventricles into arteries.</div>
+    </div>
+    <div class="card purple">
+      <div class="card-title">Septum</div>
+      <div class="card-body">Wall dividing left and right. Keeps oxygenated and deoxygenated blood completely separate.</div>
+    </div>
+    <div class="card red">
+      <div class="card-title">Pericardium</div>
+      <div class="card-body">Two-layered connective tissue sac enclosing the heart. Fluid between layers reduces friction during contraction.</div>
+    </div>
+  </div>
+  <div class="callout blue">
+    <span class="callout-icon">🔑</span>
+    <div class="callout-text">
+      <strong>Why is the left ventricle wall thicker?</strong>
+      <span>The left ventricle pumps blood all the way through the long systemic circuit (to your toes and back). The right ventricle only pumps to the nearby lungs. More distance = more force needed = thicker muscle walls.</span>
+    </div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ══ SECTION 3: CARDIAC CYCLE ══ -->
+<section class="section reveal" id="cardiac-cycle">
+  <p class="section-label">Section 3 · Ch. 33.3</p>
+  <h2>The Cardiac <em>Cycle</em></h2>
+  <p class="lead">Every heartbeat is a coordinated sequence of contractions and relaxations called the <strong>cardiac cycle</strong>. Two key terms: <strong>diastole</strong> (relaxation) and <strong>systole</strong> (contraction). The heart also has its own electrical pacemaker.</p>
+
+  <div class="stepper" id="cardiac-stepper">
+    <div class="stepper-header"><div class="stepper-title">The cardiac cycle — step through each phase</div></div>
+    <div class="stepper-body">
+      <div class="step-panel active" data-step="0">
+        <div class="step-num blue">1</div>
+        <h4>Phase 1 — Atrial diastole: atria fill</h4>
+        <p>The atria are relaxed (diastole). Blood flowing in from veins builds up fluid pressure. This pressure forces the <strong>AV valves open</strong>, allowing blood to flow down into the relaxed ventricles. The ventricles passively fill.</p>
+        <div class="analogy">🪣 Imagine water filling a bucket through an open valve at the bottom.</div>
+      </div>
+      <div class="step-panel" data-step="1">
+        <div class="step-num red">2</div>
+        <h4>Phase 2 — Atrial systole: atria contract</h4>
+        <p>The atria contract (systole), squeezing the remaining blood into the ventricles and completing ventricular filling. The signal to contract originates from the <strong>SA node</strong> (sinoatrial node) — a clump of specialized cells in the right atrium wall known as the <strong>cardiac pacemaker</strong>. It fires about 70 times per minute.</p>
+        <div class="analogy">⚡ The SA node is the heart's built-in timer — no brain input required for each beat.</div>
+      </div>
+      <div class="step-panel" data-step="2">
+        <div class="step-num red">3</div>
+        <h4>Phase 3 — Ventricular systole: ventricles contract</h4>
+        <p>The electrical signal passes through the <strong>AV node</strong> (atrioventricular node) — the only pathway between atria and ventricles. The delay at the AV node gives atria time to empty before ventricles fire. Conducting fibers carry the signal to the base of the ventricles, which contract upward in a wringing motion. Rising pressure slams the AV valves shut (<strong>"lub"</strong>) and forces open the <strong>pulmonary and aortic valves</strong>.</p>
+        <div class="analogy">🔊 The "lub" sound = AV valves closing. The "dup" = pulmonary and aortic valves closing.</div>
+      </div>
+      <div class="step-panel" data-step="3">
+        <div class="step-num blue">4</div>
+        <h4>Phase 4 — Ventricular diastole: ventricles relax</h4>
+        <p>Blood flows out into the pulmonary arteries and aorta. Pressure inside ventricles drops. The <strong>pulmonary and aortic valves close</strong> (<strong>"dup"</strong>) to prevent backflow. The ventricles relax (diastole) and the cycle begins again. One full cycle takes about 0.85 seconds at rest.</p>
+        <div class="analogy">🔄 The valves close in sequence to keep blood moving in one direction only — like a one-way turnstile.</div>
+      </div>
+    </div>
+    <div class="stepper-footer">
+      <div class="stepper-dots" id="cardiac-dots"></div>
+      <div class="step-btns">
+        <button class="step-btn" onclick="stepNav('cardiac', -1)">← Back</button>
+        <button class="step-btn primary" onclick="stepNav('cardiac', 1)">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout amber">
+    <span class="callout-icon">⚡</span>
+    <div class="callout-text">
+      <strong>SA node → AV node → conducting fibers</strong>
+      <span>The electrical signal follows a fixed path: SA node fires → spreads across both atria → reaches AV node → travels down conducting fibers in the septum → spreads up ventricle walls via gap junctions → both ventricles contract simultaneously from the bottom up.</span>
+    </div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ══ SECTION 4: BLOOD COMPONENTS ══ -->
+<section class="section reveal" id="blood">
+  <p class="section-label">Section 4 · Ch. 33.4</p>
+  <h2>Components of <em>Blood</em></h2>
+  <p class="lead">Blood is a fluid connective tissue. An average adult has about 5 liters (roughly 10 pints). It carries oxygen, nutrients, hormones, and immune cells — and removes metabolic wastes.</p>
+
+  <div class="card-row">
+    <div class="card blue">
+      <div class="card-icon">💧</div>
+      <div class="card-title">Plasma (~55% of blood)</div>
+      <div class="card-body">The liquid portion. Mostly water with dissolved proteins (especially albumins made by the liver), ions, sugars, amino acids, gases, and hormones.</div>
+    </div>
+    <div class="card red">
+      <div class="card-icon">🔴</div>
+      <div class="card-title">Red Blood Cells (RBCs)</div>
+      <div class="card-body">Erythrocytes. Carry oxygen via hemoglobin. Mature RBCs have no nucleus — flexible discs shaped for easy travel through capillaries. Live ~120 days.</div>
+    </div>
+    <div class="card teal">
+      <div class="card-icon">⚪</div>
+      <div class="card-title">White Blood Cells (WBCs)</div>
+      <div class="card-body">Leukocytes. Defend the body. Includes neutrophils (engulf bacteria), lymphocytes (B cells, T cells), monocytes (become macrophages), and more.</div>
+    </div>
+    <div class="card amber">
+      <div class="card-icon">🟡</div>
+      <div class="card-title">Platelets</div>
+      <div class="card-body">Cell fragments (not full cells) from bone marrow. Key role in hemostasis — the process that stops bleeding by forming clots with fibrin threads.</div>
+    </div>
+  </div>
+
+  <div class="callout teal">
+    <span class="callout-icon">🩸</span>
+    <div class="callout-text">
+      <strong>Hemostasis — how bleeding stops</strong>
+      <span>1) Damaged vessel constricts. 2) Platelets stick to the site and attract more platelets. 3) An enzyme cascade converts fibrinogen (a plasma protein) into insoluble fibrin threads, forming a net that traps cells and platelets into a clot.</span>
+    </div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ══ SECTION 4b: ADAPTIVE IMMUNITY — CH 34.6 ══ -->
+<section class="section reveal" id="immunity">
+  <p class="section-label">Section 4b · Ch. 34.6</p>
+  <h2>Adaptive Immunity: <em>Antibody-Mediated Response</em></h2>
+  <p class="lead">When innate defenses aren't enough, the body launches a targeted adaptive immune response. Section 34.6 focuses on the <strong>antibody-mediated (humoral) response</strong> — where B cells produce antibodies against specific antigens. This is also how blood typing works.</p>
+
+  <!-- Key players -->
+  <div class="card-row">
+    <div class="card blue">
+      <div class="card-icon">🅱️</div>
+      <div class="card-title">B Cells</div>
+      <div class="card-body">Lymphocytes that produce antibodies. Each B cell is genetically programmed to recognize one specific antigen — like a dedicated assassin for one target.</div>
+    </div>
+    <div class="card teal">
+      <div class="card-icon">🤝</div>
+      <div class="card-title">Helper T Cells</div>
+      <div class="card-body">Required for ALL adaptive immune responses. Activated by dendritic cells presenting antigen. Secrete <strong>cytokines</strong> that stimulate B cells to divide and produce antibodies.</div>
+    </div>
+    <div class="card purple">
+      <div class="card-icon">🦠</div>
+      <div class="card-title">Dendritic Cells</div>
+      <div class="card-body">Antigen-presenting cells. Engulf pathogens, digest them, and display fragments bound to <strong>MHC markers</strong> on their surface for T cells to recognize.</div>
+    </div>
+    <div class="card amber">
+      <div class="card-icon">🧬</div>
+      <div class="card-title">Antibodies</div>
+      <div class="card-body">Y-shaped proteins made by B cells. Don't kill pathogens directly — instead they activate complement, facilitate phagocytosis, and prevent pathogens attaching to body cells.</div>
+    </div>
+  </div>
+
+  <!-- Step through antibody response -->
+  <div class="stepper" id="immunity-stepper">
+    <div class="stepper-header"><div class="stepper-title">The antibody-mediated response — step by step</div></div>
+    <div class="stepper-body">
+      <div class="step-panel active" data-step="0">
+        <div class="step-num blue">1</div>
+        <h4>Pathogen enters — complement coats it</h4>
+        <p>Imagine you nick your finger and <em>Staphylococcus aureus</em> bacteria enter your body. Complement proteins in interstitial fluid quickly attach to the bacterial cell walls. Complement-coated bacteria get trapped in a nearby <strong>lymph node</strong>, where millions of naive B cells are maturing.</p>
+        <div class="analogy">🏷️ Complement tags the pathogen — like placing a "wanted" sticker on it.</div>
+      </div>
+      <div class="step-panel" data-step="1">
+        <div class="step-num blue">2</div>
+        <h4>B cell recognizes its specific antigen</h4>
+        <p>Among millions of naive B cells, one has receptors that match the bacterial antigen (ClfA protein). Its receptors bind to the antigen, and the complement coating stimulates the B cell to <strong>engulf and digest the bacterium</strong>. The B cell is now <strong>activated</strong> (no longer naive). It displays bacterial fragments bound to MHC markers on its surface.</p>
+        <div class="analogy">🔑 Only the perfectly shaped key (B cell receptor) fits the lock (antigen).</div>
+      </div>
+      <div class="step-panel" data-step="2">
+        <div class="step-num teal">3</div>
+        <h4>Dendritic cell activates a Helper T cell</h4>
+        <p>Meanwhile, a <strong>dendritic cell</strong> also engulfs the bacteria, digests them, and migrates to the lymph node displaying antigen on MHC markers. A <strong>naive helper T cell</strong> with matching receptors binds to it. The two cells interact for ~24 hours, then disengage. The helper T cell begins dividing rapidly, producing a large clone of <strong>effector helper T cells</strong> and memory helper T cells.</p>
+        <div class="analogy">📢 The dendritic cell is the alarm that calls in the helper T cell commander.</div>
+      </div>
+      <div class="step-panel" data-step="3">
+        <div class="step-num teal">4</div>
+        <h4>Helper T cell activates the B cell</h4>
+        <p>An effector helper T cell recognizes the antigen displayed by the B cell and binds to it. The helper T cell secretes <strong>cytokines</strong> — chemical signals that instruct the B cell to divide repeatedly. This produces a huge clonal population. This selection of the best-fitting lymphocytes is called <strong>clonal selection</strong>.</p>
+        <div class="analogy">⚡ Cytokines are like a "go" signal — they flip the B cell's division switch on.</div>
+      </div>
+      <div class="step-panel" data-step="4">
+        <div class="step-num purple">5</div>
+        <h4>Effector B cells release antibodies</h4>
+        <p>The B cell population differentiates into <strong>effector B cells</strong> (also called plasma cells) and <strong>memory B cells</strong>. Effector B cells begin secreting massive numbers of antibodies — all recognizing the same antigen. These antibodies circulate throughout blood and interstitial fluid, binding to any remaining bacteria. Antibody binding:</p>
+        <ul style="font-size:14px;color:var(--ink-2);margin-top:.5rem;padding-left:1.2rem;line-height:1.9">
+          <li>Prevents bacteria from attaching to body cells</li>
+          <li>Facilitates phagocytosis (marks them for destruction)</li>
+          <li>Causes <strong>agglutination</strong> — gluing bacteria into clumps for easier removal by the liver and spleen</li>
+        </ul>
+        <div class="analogy">🎯 Effector B cells are antibody factories. Memory B cells stand by for a faster response if the same pathogen returns.</div>
+      </div>
+    </div>
+    <div class="stepper-footer">
+      <div class="stepper-dots" id="immunity-dots"></div>
+      <div class="step-btns">
+        <button class="step-btn" onclick="stepNav('immunity', -1)">← Back</button>
+        <button class="step-btn primary" onclick="stepNav('immunity', 1)">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Antibody structure -->
+  <h3 style="font-family:'Fraunces',serif;font-weight:300;font-size:1.35rem;margin:2rem 0 .5rem">Antibody <em style="font-style:italic;color:var(--red)">Structure</em></h3>
+  <p style="font-size:14px;color:var(--ink-2);margin-bottom:1rem;line-height:1.7">Antibodies are Y-shaped proteins consisting of <strong>four polypeptide chains</strong> — two identical heavy chains and two identical light chains, held together in a Y configuration.</p>
+
+  <div class="diagram-wrap">
+    <svg width="100%" viewBox="0 0 680 300" role="img">
+      <title>Y-shaped antibody structure showing variable and constant regions and antigen-binding sites</title>
+      <!-- Y shape arms left -->
+      <line x1="340" y1="155" x2="200" y2="60" stroke="#5B3FA6" stroke-width="14" stroke-linecap="round"/>
+      <line x1="340" y1="155" x2="200" y2="60" stroke="#EEE9FA" stroke-width="6" stroke-linecap="round" stroke-dasharray="0"/>
+      <!-- Y shape arms right -->
+      <line x1="340" y1="155" x2="480" y2="60" stroke="#5B3FA6" stroke-width="14" stroke-linecap="round"/>
+      <line x1="340" y1="155" x2="480" y2="60" stroke="#EEE9FA" stroke-width="6" stroke-linecap="round"/>
+      <!-- Y shape stem -->
+      <line x1="340" y1="155" x2="340" y2="265" stroke="#C8382A" stroke-width="14" stroke-linecap="round"/>
+      <line x1="340" y1="155" x2="340" y2="265" stroke="#F9EDED" stroke-width="6" stroke-linecap="round"/>
+
+      <!-- Variable region labels (top of arms) -->
+      <rect x="148" y="38" width="86" height="22" rx="5" fill="#EEE9FA" stroke="#5B3FA6" stroke-width="1"/>
+      <text x="191" y="53" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#5B3FA6" font-weight="500">Variable region</text>
+      <rect x="446" y="38" width="86" height="22" rx="5" fill="#EEE9FA" stroke="#5B3FA6" stroke-width="1"/>
+      <text x="489" y="53" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#5B3FA6" font-weight="500">Variable region</text>
+
+      <!-- Antigen binding sites -->
+      <ellipse cx="200" cy="58" rx="18" ry="10" fill="#5B3FA6" opacity=".85"/>
+      <ellipse cx="480" cy="58" rx="18" ry="10" fill="#5B3FA6" opacity=".85"/>
+      <text x="160" y="26" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="500" fill="#1A1A1A">Antigen-binding site</text>
+      <text x="160" y="38" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7A7A7A">(hypervariable region)</text>
+      <line x1="180" y1="46" x2="190" y2="54" stroke="#4A4A4A" stroke-width="0.8"/>
+      <text x="522" y="26" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="500" fill="#1A1A1A">Antigen-binding site</text>
+      <line x1="498" y1="38" x2="488" y2="52" stroke="#4A4A4A" stroke-width="0.8"/>
+
+      <!-- Constant region label -->
+      <rect x="364" y="195" width="84" height="22" rx="5" fill="#F9EDED" stroke="#C8382A" stroke-width="1"/>
+      <text x="406" y="210" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#C8382A" font-weight="500">Constant region</text>
+      <line x1="362" y1="206" x2="348" y2="210" stroke="#C8382A" stroke-width="0.8"/>
+
+      <!-- Heavy / light chain labels -->
+      <text x="148" y="120" text-anchor="end" font-family="DM Sans, sans-serif" font-size="11" fill="#5B3FA6">Heavy chain</text>
+      <text x="148" y="133" text-anchor="end" font-family="DM Sans, sans-serif" font-size="10" fill="#7A7A7A">(large polypeptide)</text>
+      <line x1="152" y1="126" x2="218" y2="110" stroke="#5B3FA6" stroke-width="0.8" stroke-dasharray="3 2"/>
+
+      <!-- Hinge region -->
+      <circle cx="340" cy="155" r="10" fill="#B05E0B" opacity=".7"/>
+      <text x="362" y="152" font-family="DM Sans, sans-serif" font-size="10" fill="#B05E0B" font-weight="500">Hinge region</text>
+      <text x="362" y="163" font-family="DM Sans, sans-serif" font-size="9" fill="#7A7A7A">(flexible)</text>
+
+      <!-- Class label -->
+      <text x="340" y="285" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#C8382A" font-weight="500">Constant region determines antibody CLASS (IgG, IgA, IgM, IgD, IgE)</text>
+
+      <!-- 2 antigen-binding sites note -->
+      <text x="340" y="165" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#1A1A1A">← 2 identical antigen-binding sites →</text>
+    </svg>
+    <p class="diagram-caption">🧬 Y-shaped antibody: 2 heavy chains + 2 light chains. Variable regions at the tips form specific antigen-binding sites. Constant region determines antibody class. Each antibody has exactly 2 binding sites, both recognizing the same antigen.</p>
+  </div>
+
+  <div class="card-row">
+    <div class="card purple"><div class="card-title">IgG</div><div class="card-body">Main antibody in blood. Binds pathogens, neutralizes toxins, activates complement. Can cross the placenta to protect a fetus.</div></div>
+    <div class="card blue"><div class="card-title">IgA</div><div class="card-body">Abundant in secretions — tears, saliva, breast milk, mucus. Interferes with pathogens binding to body cells at entry points.</div></div>
+    <div class="card red"><div class="card-title">IgE</div><div class="card-body">Anchored to mast cells and basophils. Binding to antigen triggers histamine release. Key factor in allergies and asthma.</div></div>
+    <div class="card teal"><div class="card-title">IgM</div><div class="card-body">B cell receptor and secreted polymer. Especially effective at binding antigen and activating complement. First antibody produced in a response.</div></div>
+  </div>
+
+  <!-- ABO blood typing -->
+  <h3 style="font-family:'Fraunces',serif;font-weight:300;font-size:1.35rem;margin:2rem 0 .5rem">ABO Blood <em style="font-style:italic;color:var(--red)">Typing</em></h3>
+  <p style="font-size:14px;color:var(--ink-2);margin-bottom:1rem;line-height:1.7">Blood type is determined by a carbohydrate called <strong>H antigen</strong> on red blood cell membranes. It occurs in two forms (A and B). The body makes antibodies against whichever form it does <em>not</em> have — this is why transfusions must be compatible.</p>
+
+  <table class="compare-table">
+    <thead>
+      <tr><th>Blood Type</th><th>H Antigen on RBCs</th><th>Antibodies in Blood</th><th>Can receive from</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="row-label"><span class="badge red">Type A</span></td>
+        <td>A antigen only</td>
+        <td>Anti-B antibodies</td>
+        <td>A, O</td>
+      </tr>
+      <tr>
+        <td class="row-label"><span class="badge blue">Type B</span></td>
+        <td>B antigen only</td>
+        <td>Anti-A antibodies</td>
+        <td>B, O</td>
+      </tr>
+      <tr>
+        <td class="row-label"><span class="badge teal">Type AB</span></td>
+        <td>Both A and B antigens</td>
+        <td>Neither (no antibodies to H antigen)</td>
+        <td>A, B, AB, O (universal recipient)</td>
+      </tr>
+      <tr>
+        <td class="row-label"><span class="badge amber">Type O</span></td>
+        <td>Neither A nor B</td>
+        <td>Both anti-A and anti-B</td>
+        <td>O only (universal donor for packed RBCs)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout red">
+    <span class="callout-icon">⚠️</span>
+    <div class="callout-text">
+      <strong>Why incompatible transfusions are dangerous</strong>
+      <span>If you receive blood with antigens your body has antibodies against, those antibodies bind to H antigen on the transfused red blood cells. This activates complement, which punctures the membranes of the foreign cells — releasing massive amounts of hemoglobin. The sudden hemoglobin flood can cause kidney failure and death. This is why blood typing before transfusion is essential.</span>
+    </div>
+  </div>
+
+  <div class="callout purple">
+    <span class="callout-icon">🔬</span>
+    <div class="callout-text">
+      <strong>Agglutination test — how blood typing works</strong>
+      <span>A blood typing test mixes drops of a patient's blood with anti-A and anti-B antibodies separately. If the patient's red blood cells have antigen A, the anti-A antibodies will cause them to clump together (agglutinate). No clumping = no matching antigen. The pattern of clumping reveals the blood type.</span>
+    </div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ══ SECTION 5: BLOOD'S JOURNEY ══ -->
+<section class="section reveal" id="blood-journey">
+  <p class="section-label">Section 5 · Ch. 33.2</p>
+  <h2>Blood's <em>Journey</em></h2>
+  <p class="lead">Blood makes a figure-8 trip: a short pulmonary circuit to the lungs, and a long systemic circuit through the entire body. Step through the full loop below.</p>
+
+  <div class="stepper" id="journey-stepper">
+    <div class="stepper-header"><div class="stepper-title">Follow the blood — one complete loop</div></div>
+    <div class="stepper-body">
+      <div class="step-panel active" data-step="0">
+        <div class="step-num red">1</div>
+        <h4>Right atrium receives blood from the body</h4>
+        <p>Oxygen-depleted blood returns to the heart from the entire body via two large veins: the <strong>superior vena cava</strong> (from head, neck, arms, upper trunk) and the <strong>inferior vena cava</strong> (from lower body). This blood flows into the right atrium.</p>
+        <div class="analogy">🚚 Delivery trucks return to depot — cargo emptied, need reloading.</div>
+      </div>
+      <div class="step-panel" data-step="1">
+        <div class="step-num red">2</div>
+        <h4>Right ventricle pumps to the lungs</h4>
+        <p>Blood drops through the right AV valve (tricuspid) into the right ventricle. The ventricle contracts and pushes blood through the <strong>pulmonary valve</strong> into the <strong>pulmonary arteries</strong> — toward the lungs. This begins the <strong>pulmonary circuit</strong>.</p>
+        <div class="analogy">⚠️ Note: pulmonary arteries carry O₂-POOR blood — an exam favorite exception!</div>
+      </div>
+      <div class="step-panel" data-step="2">
+        <div class="step-num blue">3</div>
+        <h4>Gas exchange in the lungs</h4>
+        <p>Blood flows through pulmonary capillaries wrapped around the alveoli. CO₂ diffuses out (exhaled), O₂ diffuses in. Blood transforms from dark oxygen-poor to bright oxygen-rich. This happens due to <strong>partial pressure gradients</strong> across the respiratory membrane.</p>
+        <div class="analogy">⛽ The refueling stop — drop CO₂, pick up O₂.</div>
+      </div>
+      <div class="step-panel" data-step="3">
+        <div class="step-num blue">4</div>
+        <h4>Left atrium receives oxygenated blood</h4>
+        <p>Oxygen-rich blood returns from the lungs via the <strong>pulmonary veins</strong> into the left atrium. Important: <strong>pulmonary veins carry oxygenated blood</strong> — unlike most veins, which carry deoxygenated blood.</p>
+        <div class="analogy">📦 Back at the depot, fully loaded — ready to deliver.</div>
+      </div>
+      <div class="step-panel" data-step="4">
+        <div class="step-num red">5</div>
+        <h4>Left ventricle pumps to the whole body</h4>
+        <p>Blood flows through the left AV valve (mitral) into the left ventricle — the most muscular chamber. It contracts powerfully, pushing blood through the <strong>aortic valve</strong> into the <strong>aorta</strong> — the body's largest artery — beginning the <strong>systemic circuit</strong>.</p>
+        <div class="analogy">🏋️ The power pump — sends blood from your brain all the way to your toes.</div>
+      </div>
+      <div class="step-panel" data-step="5">
+        <div class="step-num teal">6</div>
+        <h4>Oxygen delivered to every cell</h4>
+        <p>Arteries branch into arterioles, then into microscopic <strong>capillaries</strong>. At capillary beds, O₂ and nutrients diffuse into cells; CO₂ and wastes enter the blood. Most blood flows through only one capillary bed before returning. Exception: blood from the small intestine flows through the <strong>hepatic portal vein</strong> to a second capillary bed in the liver first.</p>
+        <div class="analogy">🏘️ Local delivery routes — reaching every house (cell) in the neighborhood.</div>
+      </div>
+      <div class="step-panel" data-step="6">
+        <div class="step-num teal">7</div>
+        <h4>Veins return blood to the heart</h4>
+        <p>Blood collects from capillaries into venules, then larger veins. The superior and inferior venae cavae deliver it back to the right atrium. One full loop takes about 60 seconds at rest. Then it all begins again.</p>
+        <div class="analogy">🔄 A closed system — blood never leaves its vessels to bathe tissues directly (unlike open circulatory systems in some insects).</div>
+      </div>
+    </div>
+    <div class="stepper-footer">
+      <div class="stepper-dots" id="journey-dots"></div>
+      <div class="step-btns">
+        <button class="step-btn" onclick="stepNav('journey', -1)">← Back</button>
+        <button class="step-btn primary" onclick="stepNav('journey', 1)">Next →</button>
+      </div>
+    </div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ══ SECTION 6: VESSELS ══ -->
+<section class="section reveal" id="vessels">
+  <p class="section-label">Section 6 · Ch. 33.5</p>
+  <h2>Blood <em>Vessels</em></h2>
+  <p class="lead">Your body has about 100,000 km of blood vessels. Three types — each built for a specific job.</p>
+
+  <table class="compare-table">
+    <thead>
+      <tr><th>Vessel</th><th>Direction</th><th>Wall</th><th>Usually carries</th><th>Example</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="row-label">🫀 Arteries</td>
+        <td><span class="badge red">Away from heart</span></td>
+        <td>Thick, elastic, muscular</td>
+        <td>O₂-rich blood</td>
+        <td>Aorta, coronary, femoral arteries</td>
+      </tr>
+      <tr>
+        <td class="row-label">🔵 Veins</td>
+        <td><span class="badge blue">Toward heart</span></td>
+        <td>Thinner, one-way valves</td>
+        <td>O₂-poor blood</td>
+        <td>Superior/inferior vena cava</td>
+      </tr>
+      <tr>
+        <td class="row-label">🔬 Capillaries</td>
+        <td><span class="badge teal">Between art. &amp; veins</span></td>
+        <td>One cell thick (endothelium only)</td>
+        <td>Exchange site</td>
+        <td>Tissue capillary beds</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout red">
+    <span class="callout-icon">⚠️</span>
+    <div class="callout-text">
+      <strong>The "pulmonary exception" — know this for exams!</strong>
+      <span>Pulmonary arteries carry O₂-POOR blood (toward lungs). Pulmonary veins carry O₂-RICH blood (toward heart). These are the only vessels that break the usual rule. The textbook specifically flags this.</span>
+    </div>
+  </div>
+  <div class="callout teal">
+    <span class="callout-icon">🧠</span>
+    <div class="callout-text">
+      <strong>Memory trick</strong>
+      <span>"A" for Arteries = Away from heart. Veins = return. Capillaries = exchange. Arteries can be widened or narrowed (via arterioles) to control blood flow to specific organs — a key advantage of a closed circulatory system.</span>
+    </div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ══ SECTION 7: THE LUNGS ══ -->
+<section class="section reveal" id="lungs">
+  <p class="section-label">Section 7 · Ch. 35.4</p>
+  <h2>Inside the <em>Lungs</em></h2>
+  <p class="lead">The lungs are conical, spongy organs in the chest cavity, one on each side of the heart. Covered by the pleural membrane, they branch into finer and finer airways ending in hundreds of millions of alveoli.</p>
+
+  <div class="diagram-wrap">
+    <svg width="100%" viewBox="0 0 680 390" role="img">
+      <title>Full respiratory tract anatomy from nasal passage to alveoli</title>
+      <defs>
+        <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+
+      <!-- Pleural membranes (dashed) -->
+      <ellipse cx="195" cy="248" rx="138" ry="128" fill="none" stroke="#0F7B6C" stroke-width="1" stroke-dasharray="5 3" opacity=".5"/>
+      <ellipse cx="485" cy="248" rx="148" ry="128" fill="none" stroke="#0F7B6C" stroke-width="1" stroke-dasharray="5 3" opacity=".5"/>
+      <text x="75" y="175" font-family="DM Sans, sans-serif" font-size="10" fill="#0F7B6C" font-style="italic">pleural membrane</text>
+
+      <!-- Left lung -->
+      <g class="lung-breathe" style="transform-origin:195px 248px">
+        <ellipse cx="195" cy="248" rx="122" ry="118" fill="#E4F5F2" stroke="#0F7B6C" stroke-width="1.5"/>
+        <path d="M283 130 Q258 158 248 190 Q238 220 228 245" fill="none" stroke="#0F7B6C" stroke-width="3" stroke-linecap="round"/>
+        <path d="M248 190 Q225 200 210 215" fill="none" stroke="#0F7B6C" stroke-width="2" stroke-linecap="round"/>
+        <path d="M228 245 Q210 258 200 275" fill="none" stroke="#0F7B6C" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M228 245 Q243 260 248 278" fill="none" stroke="#0F7B6C" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M210 215 Q197 228 186 243" fill="none" stroke="#0F7B6C" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="200" cy="280" r="14" fill="#93C3EE" stroke="#4D8DD4" stroke-width="1" opacity=".85"/>
+        <circle cx="250" cy="284" r="11" fill="#93C3EE" stroke="#4D8DD4" stroke-width="1" opacity=".85"/>
+        <circle cx="185" cy="250" r="10" fill="#93C3EE" stroke="#4D8DD4" stroke-width="1" opacity=".75"/>
+        <circle cx="148" cy="285" r="13" fill="#93C3EE" stroke="#4D8DD4" stroke-width="1" opacity=".75"/>
+        <circle cx="168" cy="310" r="10" fill="#93C3EE" stroke="#4D8DD4" stroke-width="1" opacity=".7"/>
+      </g>
+
+      <!-- Right lung -->
+      <g class="lung-breathe" style="transform-origin:485px 248px;animation-delay:.4s">
+        <ellipse cx="485" cy="248" rx="130" ry="118" fill="#E4F5F2" stroke="#0F7B6C" stroke-width="1.5"/>
+        <path d="M397 130 Q422 158 432 190 Q442 220 452 245" fill="none" stroke="#0F7B6C" stroke-width="3" stroke-linecap="round"/>
+        <path d="M432 190 Q455 200 470 215" fill="none" stroke="#0F7B6C" stroke-width="2" stroke-linecap="round"/>
+        <path d="M452 245 Q470 258 480 275" fill="none" stroke="#0F7B6C" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M452 245 Q437 260 432 278" fill="none" stroke="#0F7B6C" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M470 215 Q483 228 494 243" fill="none" stroke="#0F7B6C" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="480" cy="280" r="14" fill="#93C3EE" stroke="#4D8DD4" stroke-width="1" opacity=".85"/>
+        <circle cx="430" cy="284" r="11" fill="#93C3EE" stroke="#4D8DD4" stroke-width="1" opacity=".85"/>
+        <circle cx="495" cy="250" r="10" fill="#93C3EE" stroke="#4D8DD4" stroke-width="1" opacity=".75"/>
+        <circle cx="533" cy="285" r="13" fill="#93C3EE" stroke="#4D8DD4" stroke-width="1" opacity=".75"/>
+        <circle cx="513" cy="310" r="10" fill="#93C3EE" stroke="#4D8DD4" stroke-width="1" opacity=".7"/>
+      </g>
+
+      <!-- Pharynx (throat) -->
+      <rect x="323" y="16" width="34" height="30" rx="6" fill="#D8E8F5" stroke="#4D8DD4" stroke-width="1.2" opacity=".8"/>
+      <text x="340" y="10" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="500" fill="#1A1A1A">Pharynx (throat)</text>
+
+      <!-- Larynx -->
+      <rect x="323" y="48" width="34" height="22" rx="5" fill="#EEE9FA" stroke="#5B3FA6" stroke-width="1.2"/>
+      <text x="340" y="44" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#5B3FA6">Larynx (voice box)</text>
+      <text x="282" y="58" text-anchor="end" font-family="DM Sans, sans-serif" font-size="9" fill="#5B3FA6">+ epiglottis seals</text>
+      <text x="282" y="68" text-anchor="end" font-family="DM Sans, sans-serif" font-size="9" fill="#5B3FA6">airway when swallowing</text>
+
+      <!-- Trachea -->
+      <rect x="323" y="71" width="34" height="60" rx="8" fill="#D8E8F5" stroke="#4D8DD4" stroke-width="1.5"/>
+      <line x1="325" y1="85" x2="355" y2="85" stroke="#4D8DD4" stroke-width="1" opacity=".5"/>
+      <line x1="325" y1="97" x2="355" y2="97" stroke="#4D8DD4" stroke-width="1" opacity=".5"/>
+      <line x1="325" y1="109" x2="355" y2="109" stroke="#4D8DD4" stroke-width="1" opacity=".5"/>
+      <line x1="325" y1="121" x2="355" y2="121" stroke="#4D8DD4" stroke-width="1" opacity=".5"/>
+      <text x="388" y="100" font-family="DM Sans, sans-serif" font-size="11" font-weight="500" fill="#1A1A1A">Trachea</text>
+      <text x="388" y="113" font-family="DM Sans, sans-serif" font-size="10" fill="#7A7A7A">(cartilage rings keep it open)</text>
+      <line x1="360" y1="100" x2="385" y2="100" stroke="#4D4A42" stroke-width="0.5" stroke-dasharray="3 2"/>
+
+      <!-- Bronchi -->
+      <path d="M340 131 Q308 131 290 136" fill="none" stroke="#4D8DD4" stroke-width="4" stroke-linecap="round"/>
+      <path d="M340 131 Q370 131 390 136" fill="none" stroke="#4D8DD4" stroke-width="4" stroke-linecap="round"/>
+      <text x="235" y="152" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#1A1A1A">Left bronchus</text>
+      <text x="446" y="152" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#1A1A1A">Right bronchus</text>
+
+      <!-- Alveoli label -->
+      <line x1="200" y1="282" x2="102" y2="326" stroke="#4D4A42" stroke-width="0.5" stroke-dasharray="3 2"/>
+      <text x="72" y="326" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="500" fill="#1A1A1A">Alveoli</text>
+      <text x="72" y="340" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7A7A7A">(hundreds of millions)</text>
+      <text x="72" y="352" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7A7A7A">~50 m² surface area</text>
+
+      <!-- Diaphragm -->
+      <path d="M55 375 Q200 360 340 364 Q480 360 625 375" fill="none" stroke="#B05E0B" stroke-width="3" stroke-linecap="round"/>
+      <text x="340" y="388" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="500" fill="#B05E0B">Diaphragm — broad sheet of skeletal muscle</text>
+    </svg>
+    <p class="diagram-caption">🫁 Air path: Nasal cavity / mouth → Pharynx → Larynx (epiglottis guards here) → Trachea → Bronchi → Bronchioles → Alveoli. Pleural membrane (dashed) surrounds each lung. Lungs animate with breathing cycle.</p>
+  </div>
+
+  <div class="card-row">
+    <div class="card purple">
+      <div class="card-title">Pharynx &amp; Larynx</div>
+      <div class="card-body">Pharynx = throat. Larynx = voice box (vocal cords). The epiglottis folds down to close the airway when you swallow so food enters the esophagus, not the lungs.</div>
+    </div>
+    <div class="card blue">
+      <div class="card-title">Trachea</div>
+      <div class="card-body">Windpipe. C-shaped cartilage rings keep it open. Cilia and mucus in the lining trap bacteria and sweep debris toward the throat.</div>
+    </div>
+    <div class="card teal">
+      <div class="card-title">Bronchi &amp; Bronchioles</div>
+      <div class="card-body">Trachea splits into two bronchi (one per lung), then branches into finer bronchioles. Smooth muscle in bronchiole walls can alter their diameter.</div>
+    </div>
+    <div class="card red">
+      <div class="card-title">Alveoli</div>
+      <div class="card-body">Hundreds of millions of tiny air sacs. Each wrapped by pulmonary capillaries. Together ~50 m² of gas exchange surface. The site of the respiratory membrane.</div>
+    </div>
+    <div class="card amber">
+      <div class="card-title">Pleural Membrane</div>
+      <div class="card-body">Two-layer membrane covering each lung. Secreted fluid between the layers lubricates lung movement during expansion and contraction.</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ══ SECTION 8: BREATHING ══ -->
+<section class="section reveal" id="breathing">
+  <p class="section-label">Section 8 · Ch. 35.5</p>
+  <h2>The Respiratory <em>Cycle</em></h2>
+  <p class="lead">One breath in and one breath out = one <strong>respiratory cycle</strong>. Breathing works by changing the volume of the thoracic cavity — altering air pressure so air flows in or out.</p>
+
+  <div class="stepper" id="breathe-stepper">
+    <div class="stepper-header"><div class="stepper-title">Inhalation and exhalation — step through the mechanics</div></div>
+    <div class="stepper-body">
+      <div class="step-panel active" data-step="0">
+        <div class="step-num teal">1</div>
+        <h4>Inhalation — always active</h4>
+        <p>The <strong>diaphragm contracts</strong>, flattening downward. Simultaneously, the <strong>external intercostal muscles</strong> (between ribs) contract, lifting the rib cage up and outward. The thoracic cavity expands. As lung volume increases, pressure in the alveoli falls below atmospheric pressure — air follows the pressure gradient and flows inward.</p>
+        <div class="analogy">🎈 Like pulling back a syringe plunger — expand the space and fluid rushes in.</div>
+      </div>
+      <div class="step-panel" data-step="1">
+        <div class="step-num teal">2</div>
+        <h4>Passive exhalation — usually no effort needed</h4>
+        <p>The diaphragm and intercostal muscles <strong>relax</strong>. The lungs passively recoil (they are elastic). Lung volume decreases, compressing the alveoli. Air pressure inside rises above atmospheric pressure — air flows out. At rest, exhalation requires no muscle energy.</p>
+        <div class="analogy">🎈 Like releasing the syringe — the spring pushes it back out.</div>
+      </div>
+      <div class="step-panel" data-step="2">
+        <div class="step-num blue">3</div>
+        <h4>Forced exhalation — active effort</h4>
+        <p>During exercise or forceful breathing, <strong>internal intercostal muscles</strong> and abdominal muscles contract to actively compress the thoracic cavity further, pushing out more air than passive recoil alone. This is also how you cough and sing.</p>
+        <div class="analogy">🎵 Singers specifically train their diaphragm and intercostals to control airflow for sustained notes.</div>
+      </div>
+      <div class="step-panel" data-step="3">
+        <div class="step-num red">4</div>
+        <h4>What's in the air?</h4>
+        <p><strong>Inhaled air:</strong> ~78% nitrogen, ~21% O₂, ~0.04% CO₂.<br><strong>Exhaled air:</strong> ~78% nitrogen, ~16% O₂ (body uses some), ~4% CO₂ (100× more than inhaled).<br>Your body extracts only about 25% of the O₂ per breath — which is why mouth-to-mouth resuscitation works.</p>
+        <div class="analogy">📊 The body is not very efficient at extracting O₂ — there's always plenty left in exhaled air.</div>
+      </div>
+    </div>
+    <div class="stepper-footer">
+      <div class="stepper-dots" id="breathe-dots"></div>
+      <div class="step-btns">
+        <button class="step-btn" onclick="stepNav('breathe', -1)">← Back</button>
+        <button class="step-btn primary" onclick="stepNav('breathe', 1)">Next →</button>
+      </div>
+    </div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ══ SECTION 9: GAS EXCHANGE ══ -->
+<section class="section reveal" id="gas-exchange">
+  <p class="section-label">Section 9 · Ch. 35.6</p>
+  <h2>Gas Exchange &amp; the Respiratory <em>Membrane</em></h2>
+  <p class="lead">Gases are exchanged at the <strong>respiratory membrane</strong> — a multilayered structure where alveoli and pulmonary capillaries meet. Gas exchange is driven by <strong>partial pressure gradients</strong> (not just concentration, but specifically the pressure contribution of each gas in a mixture).</p>
+
+  <div class="diagram-wrap">
+    <svg width="100%" viewBox="0 0 680 330" role="img">
+      <title>Respiratory membrane and gas exchange diagram with partial pressures</title>
+      <defs>
+        <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+
+      <!-- Alveolus -->
+      <ellipse cx="340" cy="115" rx="205" ry="86" fill="#EAF8FF" stroke="#4D8DD4" stroke-width="1.5"/>
+      <text x="340" y="68" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="500" fill="#1D5FAD">Alveolus (air sac)</text>
+      <text x="340" y="86" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#4D8DD4">O₂ partial pressure: HIGH · CO₂ partial pressure: LOW</text>
+
+      <!-- O2 molecules -->
+      <circle cx="290" cy="115" r="8" fill="#93C3EE" stroke="#4D8DD4" stroke-width="1"/>
+      <text x="290" y="119" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#1D5FAD">O₂</text>
+      <circle cx="320" cy="128" r="8" fill="#93C3EE" stroke="#4D8DD4" stroke-width="1"/>
+      <text x="320" y="132" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#1D5FAD">O₂</text>
+      <circle cx="365" cy="108" r="8" fill="#93C3EE" stroke="#4D8DD4" stroke-width="1"/>
+      <text x="365" y="112" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#1D5FAD">O₂</text>
+
+      <!-- CO2 -->
+      <circle cx="265" cy="135" r="8" fill="#F5BDB5" stroke="#C8382A" stroke-width="1"/>
+      <text x="265" y="139" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8" fill="#C8382A">CO₂</text>
+      <circle cx="400" cy="120" r="8" fill="#F5BDB5" stroke="#C8382A" stroke-width="1"/>
+      <text x="400" y="124" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8" fill="#C8382A">CO₂</text>
+
+      <!-- Respiratory membrane (multilayer) -->
+      <path d="M140 196 Q250 183 340 186 Q430 183 540 196" fill="none" stroke="#0F7B6C" stroke-width="2" stroke-dasharray="6 3"/>
+      <path d="M140 204 Q250 191 340 194 Q430 191 540 204" fill="none" stroke="#0F7B6C" stroke-width="1" stroke-dasharray="4 4" opacity=".5"/>
+      <text x="570" y="197" font-family="DM Sans, sans-serif" font-size="10" fill="#0F7B6C" font-weight="500">Respiratory</text>
+      <text x="570" y="209" font-family="DM Sans, sans-serif" font-size="10" fill="#0F7B6C" font-weight="500">membrane</text>
+      <text x="570" y="222" font-family="DM Sans, sans-serif" font-size="9" fill="#7A7A7A">(alveolar epithelium +</text>
+      <text x="570" y="233" font-family="DM Sans, sans-serif" font-size="9" fill="#7A7A7A">capillary endothelium +</text>
+      <text x="570" y="244" font-family="DM Sans, sans-serif" font-size="9" fill="#7A7A7A">fused basement membranes)</text>
+
+      <!-- Exchange arrows -->
+      <line x1="290" y1="125" x2="290" y2="197" stroke="#4D8DD4" stroke-width="2" marker-end="url(#arr3)"/>
+      <line x1="320" y1="138" x2="320" y2="200" stroke="#4D8DD4" stroke-width="2" marker-end="url(#arr3)"/>
+      <line x1="265" y1="197" x2="265" y2="145" stroke="#C8382A" stroke-width="2" marker-end="url(#arr3)"/>
+      <line x1="400" y1="197" x2="400" y2="130" stroke="#C8382A" stroke-width="2" marker-end="url(#arr3)"/>
+
+      <text x="342" y="182" font-family="DM Sans, sans-serif" font-size="11" fill="#1D5FAD">O₂ in ↓</text>
+      <text x="415" y="182" font-family="DM Sans, sans-serif" font-size="11" fill="#C8382A">↑ CO₂ out</text>
+
+      <!-- Capillary -->
+      <rect x="135" y="208" width="400" height="80" rx="16" fill="#F9EDED" stroke="#C8382A" stroke-width="1.5"/>
+      <text x="340" y="228" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="500" fill="#7A1E11">Pulmonary capillary</text>
+      <text x="340" y="244" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#C8382A">O₂ partial pressure: LOW · CO₂ partial pressure: HIGH</text>
+
+      <!-- RBCs: deoxygenated → oxygenated -->
+      <ellipse cx="188" cy="265" rx="20" ry="12" fill="#93C3EE" stroke="#4D8DD4" stroke-width="1"/>
+      <text x="188" y="269" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8" fill="#1D5FAD">deoxyHb</text>
+      <ellipse cx="280" cy="265" rx="20" ry="12" fill="#EE9B8C" stroke="#C8382A" stroke-width="1"/>
+      <text x="280" y="269" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8" fill="#7A1E11">oxyHb</text>
+      <ellipse cx="370" cy="265" rx="20" ry="12" fill="#EE9B8C" stroke="#C8382A" stroke-width="1"/>
+      <text x="370" y="269" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8" fill="#7A1E11">oxyHb</text>
+      <ellipse cx="460" cy="265" rx="20" ry="12" fill="#EE9B8C" stroke="#C8382A" stroke-width="1"/>
+      <text x="460" y="269" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8" fill="#7A1E11">oxyHb</text>
+      <line x1="148" y1="280" x2="510" y2="280" stroke="#C8382A" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arr3)"/>
+      <text x="110" y="268" font-family="DM Sans, sans-serif" font-size="10" fill="#1D5FAD">from heart</text>
+      <text x="520" y="268" font-family="DM Sans, sans-serif" font-size="10" fill="#C8382A">→ to heart</text>
+    </svg>
+    <p class="diagram-caption">🔬 O₂ diffuses from alveolus into capillary blood (high→low partial pressure). CO₂ moves the opposite direction. RBCs change from deoxygenated (blue) to oxyhemoglobin (red). The respiratory membrane is multilayered — not just one cell thick.</p>
+  </div>
+
+  <div class="callout teal">
+    <span class="callout-icon">⚛️</span>
+    <div class="callout-text">
+      <strong>Partial pressure and hemoglobin loading/unloading</strong>
+      <span>Hemoglobin has 4 globin subunits, each with an iron-containing heme group. In pulmonary capillaries: O₂ partial pressure is HIGH and temperature is cool → heme picks up O₂ → forms <strong>oxyhemoglobin</strong>. At body tissue capillaries: O₂ partial pressure is LOW, CO₂ is HIGH, temperature is warmer → hemoglobin releases O₂ to cells. Reversible binding based on conditions.</span>
+    </div>
+  </div>
+
+  <div class="card-row">
+    <div class="card red">
+      <div class="card-title">Hemoglobin structure</div>
+      <div class="card-body">4 polypeptide (globin) subunits, each with an iron-containing heme group. O₂ binds to the heme. When bound, it forms oxyhemoglobin — this is what makes blood bright red.</div>
+    </div>
+    <div class="card teal">
+      <div class="card-title">~50 m² surface area</div>
+      <div class="card-body">Hundreds of millions of alveoli give the lungs about 50 square meters (540 sq ft) of surface area — roughly a studio apartment floor. More surface = faster gas exchange.</div>
+    </div>
+    <div class="card blue">
+      <div class="card-title">Tissue gas exchange too</div>
+      <div class="card-body">The same diffusion principle runs in reverse at systemic capillary beds: O₂ leaves blood into cells (high→low), CO₂ leaves cells into blood. Two sites of gas exchange in every cycle.</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ══ SECTION 10: CO2 TRANSPORT ══ -->
+<section class="section reveal" id="co2">
+  <p class="section-label">Section 10 · Ch. 35.6</p>
+  <h2>Carbon Dioxide <em>Transport</em></h2>
+  <p class="lead">Once CO₂ enters the blood from tissues, it travels to the lungs in three different forms — not just dissolved in blood. This is a key detail the textbook emphasizes.</p>
+
+  <table class="co2-table">
+    <thead>
+      <tr><th>Form</th><th>% of CO₂</th><th>How it travels</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Dissolved in plasma</strong></td>
+        <td>~10%
+          <div class="pct-bar"><div class="pct-fill" style="width:10%;background:var(--blue-mid)"></div></div>
+        </td>
+        <td>Travels as dissolved CO₂ gas in the liquid plasma.</td>
+      </tr>
+      <tr>
+        <td><strong>Carbaminohemoglobin</strong></td>
+        <td>~30%
+          <div class="pct-bar"><div class="pct-fill" style="width:30%;background:var(--red)"></div></div>
+        </td>
+        <td>CO₂ reversibly binds to amino groups on hemoglobin — a different binding site from O₂.</td>
+      </tr>
+      <tr>
+        <td><strong>Bicarbonate (HCO₃⁻)</strong></td>
+        <td>~60%
+          <div class="pct-bar"><div class="pct-fill" style="width:60%;background:var(--teal)"></div></div>
+        </td>
+        <td>The majority form. CO₂ + H₂O → carbonic acid (H₂CO₃) → HCO₃⁻ + H⁺, catalyzed by <strong>carbonic anhydrase</strong> enzyme in red blood cells. HCO₃⁻ moves into plasma.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout purple">
+    <span class="callout-icon">🔄</span>
+    <div class="callout-text">
+      <strong>The reversal at the lungs</strong>
+      <span>When blood reaches pulmonary capillaries (where CO₂ partial pressure is low), bicarbonate re-enters red blood cells, the carbonic anhydrase reaction reverses, and CO₂ is released into the alveolus to be exhaled. The H⁺ produced during the reaction binds to hemoglobin and is also reversed.</span>
+    </div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ══ SECTION 11: TOGETHER ══ -->
+<section class="section reveal" id="together">
+  <p class="section-label">Section 11 · Ch. 33 + 35</p>
+  <h2>Both Systems <em>Together</em></h2>
+  <p class="lead">The circulatory and respiratory systems are physiologically inseparable. Here's the full picture in one diagram — and the key exam connections your textbook emphasizes.</p>
+
+  <div class="diagram-wrap">
+    <svg width="100%" viewBox="0 0 680 330" role="img">
+      <title>Combined circulatory and respiratory double circuit diagram</title>
+      <defs>
+        <marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+      <rect x="250" y="120" width="180" height="80" rx="14" fill="#F5BDB5" stroke="#C8382A" stroke-width="2"/>
+      <text x="340" y="155" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="14" font-weight="500" fill="#7A1E11">Heart</text>
+      <text x="340" y="173" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#C8382A">4 chambers · SA/AV nodes</text>
+
+      <rect x="235" y="22" width="210" height="65" rx="12" fill="#E4F5F2" stroke="#0F7B6C" stroke-width="1.5"/>
+      <text x="340" y="50" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="14" font-weight="500" fill="#0A5247">Lungs</text>
+      <text x="340" y="68" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#0F7B6C">Respiratory membrane · alveoli · ~50 m²</text>
+
+      <rect x="235" y="243" width="210" height="65" rx="12" fill="#FEF3E2" stroke="#B05E0B" stroke-width="1.5"/>
+      <text x="340" y="272" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="14" font-weight="500" fill="#7A3A06">Body Tissues</text>
+      <text x="340" y="290" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#B05E0B">Capillary beds · cells receive O₂, release CO₂</text>
+
+      <path class="blood-flow" d="M285 120 Q285 90 300 87" fill="none" stroke="#4D8DD4" stroke-width="2.5" marker-end="url(#arr4)"/>
+      <path class="blood-flow" d="M380 87 Q395 90 395 120" fill="none" stroke="#C8382A" stroke-width="2.5" marker-end="url(#arr4)" style="animation-delay:.4s"/>
+      <text x="228" y="96" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#1D5FAD">O₂-poor</text>
+      <text x="450" y="96" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#C8382A">O₂-rich</text>
+
+      <path class="blood-flow" d="M395 200 Q395 218 380 243" fill="none" stroke="#C8382A" stroke-width="2.5" marker-end="url(#arr4)" style="animation-delay:.2s"/>
+      <path class="blood-flow" d="M300 243 Q285 218 285 200" fill="none" stroke="#4D8DD4" stroke-width="2.5" marker-end="url(#arr4)" style="animation-delay:.6s"/>
+      <text x="450" y="235" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#C8382A">O₂-rich</text>
+      <text x="228" y="235" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#1D5FAD">O₂-poor</text>
+
+      <text x="92" y="85" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="500" fill="#0F7B6C">Pulmonary</text>
+      <text x="92" y="101" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="500" fill="#0F7B6C">circuit</text>
+      <text x="92" y="117" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7A7A7A">(heart ↔ lungs)</text>
+      <text x="580" y="235" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="500" fill="#B05E0B">Systemic</text>
+      <text x="580" y="251" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="500" fill="#B05E0B">circuit</text>
+      <text x="580" y="267" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7A7A7A">(heart ↔ body)</text>
+    </svg>
+    <p class="diagram-caption">The double circuit. Pulmonary circuit (short) refreshes blood at the lungs. Systemic circuit (long) delivers O₂ to all body tissues.</p>
+  </div>
+
+  <div class="callout red">
+    <span class="callout-icon">📋</span>
+    <div class="callout-text">
+      <strong>Key exam points from the textbook</strong>
+      <span>① Pulmonary arteries carry O₂-POOR blood. Pulmonary veins carry O₂-RICH blood. ② Four heart valves: tricuspid, mitral, pulmonary, aortic. ③ SA node = pacemaker in right atrium. AV node = signal relay between atria and ventricles. ④ Cardiac cycle: diastole (relax) → systole (contract). ⑤ Respiratory membrane = alveolar epithelium + capillary endothelium + fused basement membranes. ⑥ CO₂ travels as: dissolved (~10%), carbaminohemoglobin (~30%), bicarbonate (~60%). ⑦ Alveolar surface area ≈ 50 m².</span>
+    </div>
+  </div>
+  <div class="divider"></div>
+</section>
+
+<!-- ══ SECTION 12: GLOSSARY ══ -->
+<section class="section reveal" id="glossary">
+  <p class="section-label">Section 12 · Key Terms</p>
+  <h2>Textbook <em>Glossary</em></h2>
+  <p class="lead">Terms as defined in Starr, Evers &amp; Starr Biology Concepts &amp; Applications 10e.</p>
+  <div class="glossary-grid">
+    <dl class="glossary-item"><dt>Cardiac cycle</dt><dd>Sequence of contraction and relaxation of heart chambers that occurs with each heartbeat.</dd></dl>
+    <dl class="glossary-item"><dt>Diastole</dt><dd>Relaxation phase of the cardiac cycle.</dd></dl>
+    <dl class="glossary-item"><dt>Systole</dt><dd>Contractile phase of the cardiac cycle.</dd></dl>
+    <dl class="glossary-item"><dt>SA node (sinoatrial node)</dt><dd>Cardiac pacemaker; group of cells in the right atrium wall that spontaneously emits rhythmic action potentials causing heart contraction.</dd></dl>
+    <dl class="glossary-item"><dt>AV node (atrioventricular node)</dt><dd>Clump of cells that conveys excitatory signals between atria and ventricles. The only electrical pathway between them.</dd></dl>
+    <dl class="glossary-item"><dt>Aorta</dt><dd>Large artery that receives oxygenated blood pumped out of the heart's left ventricle.</dd></dl>
+    <dl class="glossary-item"><dt>Superior vena cava</dt><dd>Vein delivering oxygen-poor blood from the upper body to the heart.</dd></dl>
+    <dl class="glossary-item"><dt>Inferior vena cava</dt><dd>Vein delivering oxygen-poor blood from the lower body to the heart.</dd></dl>
+    <dl class="glossary-item"><dt>Hemostasis</dt><dd>Process by which blood clots in response to injury. Involves vessel constriction, platelet aggregation, and fibrin clot formation.</dd></dl>
+    <dl class="glossary-item"><dt>Respiration (physiological)</dt><dd>Physiological processes that collectively supply animal cells with oxygen and dispose of waste CO₂. Different from cellular (aerobic) respiration.</dd></dl>
+    <dl class="glossary-item"><dt>Respiratory surface</dt><dd>Thin, moist layer of cells across which gases are exchanged between the animal and the environment.</dd></dl>
+    <dl class="glossary-item"><dt>Respiratory membrane</dt><dd>Multilayered structure at the alveolus: alveolar epithelium + pulmonary capillary endothelium + fused basement membranes. Site of O₂/CO₂ exchange.</dd></dl>
+    <dl class="glossary-item"><dt>Oxyhemoglobin</dt><dd>Hemoglobin with O₂ bound to its heme groups. Forms when O₂ partial pressure is high (in pulmonary capillaries).</dd></dl>
+    <dl class="glossary-item"><dt>Partial pressure</dt><dd>A gas's contribution to the total pressure exerted by a gas mixture. Drives the direction of diffusion across the respiratory membrane.</dd></dl>
+    <dl class="glossary-item"><dt>Diaphragm</dt><dd>Broad sheet of skeletal muscle between thoracic and abdominal cavities. Contracts during inhalation (flattens downward).</dd></dl>
+    <dl class="glossary-item"><dt>Epiglottis</dt><dd>Leaf-shaped flap that folds down over the larynx entrance when swallowing, preventing food from entering the airways.</dd></dl>
+    <dl class="glossary-item"><dt>Alveolus (pl. alveoli)</dt><dd>Tiny air sac at the tip of bronchioles, surrounded by pulmonary capillaries. Site of gas exchange.</dd></dl>
+    <dl class="glossary-item"><dt>Pleural membrane</dt><dd>Two-layer membrane covering the lungs. Secreted fluid lubricates lung movement.</dd></dl>
+    <dl class="glossary-item"><dt>Antibody</dt><dd>Y-shaped antigen receptor protein made by B cells. Consists of 4 polypeptides (2 heavy + 2 light chains). Has 2 antigen-binding sites at the tips of the Y.</dd></dl>
+    <dl class="glossary-item"><dt>Helper T cell</dt><dd>T lymphocyte that activates other lymphocytes; required for all adaptive immune responses. Secretes cytokines to stimulate B cell division.</dd></dl>
+    <dl class="glossary-item"><dt>Clonal selection</dt><dd>The process by which lymphocytes with receptors that best bind a specific antigen are selected to divide and form large clonal populations of effector and memory cells.</dd></dl>
+    <dl class="glossary-item"><dt>Agglutination</dt><dd>The clumping together of antigen-bearing cells or particles by antibodies. Used in blood typing tests and to mark pathogens for removal by liver and spleen.</dd></dl>
+    <dl class="glossary-item"><dt>H antigen</dt><dd>Carbohydrate on red blood cell membranes that determines ABO blood type. Occurs as A form, B form, both (AB), or neither (O).</dd></dl>
+    <dl class="glossary-item"><dt>Effector B cell (plasma cell)</dt><dd>Activated B cell descendant that secretes large numbers of antibodies — all recognizing the same antigen as the original B cell receptor.</dd></dl>
+    <dl class="glossary-item"><dt>Memory cell</dt><dd>Long-lived lymphocyte formed during an immune response. Enables a faster, stronger secondary response if the same antigen is encountered again.</dd></dl>
+  <div class="divider"></div>
+</section>
+
+<!-- ══ SECTION 13: QUIZ ══ -->
+<section class="section reveal" id="quiz">
+  <p class="section-label">Section 13 · Self-Assessment</p>
+  <h2>Test Your <em>Knowledge</em></h2>
+  <p class="lead">10 questions covering chapters 33 and 35 — based on your textbook's learning objectives and key concepts.</p>
+  <div id="quiz-container"></div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <p>Based on <em>Biology Concepts &amp; Applications 10e</em> by Cecie Starr, Christine A. Evers &amp; Lisa Starr (Cengage, 2018)</p>
+  <p style="margin-top:.4rem">Chapters 33 (Circulation) · 34.6 (Antibody-Mediated Immunity) · 35 (Respiration) · Study well! 💪</p>
+</footer>
+
+<script>
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── NAV ──
+function scrollTo(id) { document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); }
+const sectionIds = ['overview','heart','cardiac-cycle','blood','immunity','blood-journey','vessels','lungs','breathing','gas-exchange','co2','together','glossary','quiz'];
+const navItems = document.querySelectorAll('.nav-item');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sectionIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 80) current = id;
+  });
+  navItems.forEach((item, i) => item.classList.toggle('active', sectionIds[i] === current));
+}, { passive: true });
+
+// ── STEPPER ──
+const steppers = {};
+function initStepper(id, total) {
+  steppers[id] = { current: 0, total };
+  const dotsEl = document.getElementById(id + '-dots');
+  dotsEl.innerHTML = '';
+  for (let i = 0; i < total; i++) {
+    const d = document.createElement('div');
+    d.className = 'sdot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goStep(id, i);
+    dotsEl.appendChild(d);
+  }
+}
+function goStep(id, n) {
+  const s = steppers[id];
+  const stepper = document.getElementById(id + '-stepper');
+  stepper.querySelectorAll('.step-panel')[s.current].classList.remove('active');
+  s.current = Math.max(0, Math.min(n, s.total - 1));
+  stepper.querySelectorAll('.step-panel')[s.current].classList.add('active');
+  document.querySelectorAll('#' + id + '-dots .sdot').forEach((d, i) =>
+    d.classList.toggle('active', i === s.current));
+}
+function stepNav(id, dir) { goStep(id, steppers[id].current + dir); }
+initStepper('cardiac', 4);
+initStepper('immunity', 5);
+initStepper('journey', 7);
+initStepper('breathe', 4);
+
+// ── QUIZ ──
+const questions = [
+  {
+    q: "The sinoatrial (SA) node is known as the cardiac pacemaker. Where is it located?",
+    opts: ["Wall of the left ventricle","Wall of the right atrium","The septum between chambers","The AV valve"],
+    ans: 1,
+    exp: "The SA node is a clump of specialized cells in the wall of the RIGHT ATRIUM. About 70 times a minute, it generates an action potential that spreads across both atria, causing them to contract. (Ch. 33.3)"
+  },
+  {
+    q: "What is the correct sequence of valves that blood passes through leaving the RIGHT side of the heart?",
+    opts: ["Aortic valve, then pulmonary valve","Right AV (tricuspid) valve, then pulmonary valve","Pulmonary valve, then right AV valve","Mitral valve, then aortic valve"],
+    ans: 1,
+    exp: "Blood enters the right atrium → passes through the right AV (tricuspid) valve into the right ventricle → then through the pulmonary valve into the pulmonary arteries. (Ch. 33.3)"
+  },
+  {
+    q: "During the cardiac cycle, the 'lub' sound is produced when...",
+    opts: ["The aortic and pulmonary valves open","The AV valves close as ventricles begin to contract","The SA node fires","The atria relax during diastole"],
+    ans: 1,
+    exp: "The 'lub' = AV valves closing as ventricular pressure rises and contraction begins. The 'dup' = aortic and pulmonary (semilunar) valves closing as ventricles relax. (Ch. 33.3)"
+  },
+  {
+    q: "Which of the following correctly describes pulmonary veins?",
+    opts: ["They carry oxygen-poor blood from the heart to the lungs","They carry oxygen-rich blood from the lungs to the heart","They carry oxygen-poor blood back to the heart like all veins","They branch from the aorta"],
+    ans: 1,
+    exp: "Pulmonary veins are the exception to the rule — they carry OXYGEN-RICH blood from the lungs back to the LEFT ATRIUM. Most veins carry deoxygenated blood, but not these. (Ch. 33.2)"
+  },
+  {
+    q: "What is the correct term for the relaxation phase of the cardiac cycle?",
+    opts: ["Systole","Hemostasis","Diastole","Cardiac arrest"],
+    ans: 2,
+    exp: "Diastole = relaxation phase. Systole = contraction phase. During diastole, chambers fill with blood. During systole, they contract and push blood forward. (Ch. 33.3)"
+  },
+  {
+    q: "The respiratory membrane is best described as...",
+    opts: ["A single cell layer lining the alveolus","A multilayered structure of alveolar epithelium, capillary endothelium, and fused basement membranes","The mucus lining of the trachea","The pleural membrane surrounding the lungs"],
+    ans: 1,
+    exp: "The respiratory membrane is a multilayered structure — NOT just one cell thick. It consists of alveolar epithelium, pulmonary capillary endothelium, and their fused basement membranes. Gases diffuse across all of these layers. (Ch. 35.6)"
+  },
+  {
+    q: "What drives the direction of O₂ and CO₂ movement across the respiratory membrane?",
+    opts: ["Active transport using ATP","Osmosis driven by water potential","Partial pressure gradients (diffusion from high to low partial pressure)","The beating of cilia in the alveoli"],
+    ans: 2,
+    exp: "Gas exchange occurs by diffusion driven by PARTIAL PRESSURE GRADIENTS. O₂ diffuses from alveoli (high O₂ partial pressure) into blood (low). CO₂ moves in the opposite direction. No energy required. (Ch. 35.6)"
+  },
+  {
+    q: "Most CO₂ transported in the blood travels as...",
+    opts: ["Dissolved CO₂ in plasma (~60%)","Oxyhemoglobin bound to heme groups","Bicarbonate ions (HCO₃⁻) in plasma (~60%)","Carbaminohemoglobin (~60%)"],
+    ans: 2,
+    exp: "About 60% of CO₂ travels as BICARBONATE (HCO₃⁻). CO₂ + H₂O → carbonic acid → HCO₃⁻ + H⁺, catalyzed by carbonic anhydrase in red blood cells. ~30% is carbaminohemoglobin, ~10% dissolved in plasma. (Ch. 35.6)"
+  },
+  {
+    q: "What happens to the diaphragm during inhalation?",
+    opts: ["It relaxes and domes upward, reducing lung volume","It contracts and flattens downward, increasing thoracic cavity volume","It moves sideways to expand the rib cage","It pushes up against the lungs to force air in"],
+    ans: 1,
+    exp: "During inhalation, the diaphragm CONTRACTS and flattens downward. This increases thoracic cavity volume. Increased volume = decreased pressure. Air follows the pressure gradient and flows into the lungs. (Ch. 35.5)"
+  },
+  {
+    q: "The approximate total surface area provided by the alveoli in human lungs is...",
+    opts: ["5 m² (about a large desk)","50 m² (about 540 square feet)","700 m² (about a football field)","0.5 m² (about a bath towel)"],
+    ans: 1,
+    exp: "According to the textbook (Starr 10e, Ch. 35.4), human lungs have hundreds of millions of alveoli providing about 50 square meters (540 square feet) of surface area for gas exchange. This large area enables rapid diffusion. (Ch. 35.4)"
+  },
+  {
+    q: "A person with Type A blood has a transfusion. Which blood type(s) are safe to give them?",
+    opts: ["Only Type A","Type A and Type O","Type A and Type AB","Any type — all are compatible"],
+    ans: 1,
+    exp: "Type A blood carries A antigens and anti-B antibodies. Receiving blood with B antigens (Types B or AB) would trigger those antibodies to attack the transfused cells, activating complement and causing potentially fatal hemolysis. Only Types A and O (which carry no B antigen) are safe. (Ch. 34.6)"
+  },
+  {
+    q: "In an antibody-mediated response, what do cytokines secreted by helper T cells do?",
+    opts: ["Directly puncture bacterial cell membranes","Stimulate B cells to divide and produce antibodies","Present antigen to naive B cells on MHC markers","Form the antigen-binding sites of antibodies"],
+    ans: 1,
+    exp: "After a helper T cell binds to an activated B cell displaying antigen, it secretes cytokines that signal the B cell to divide repeatedly (clonal selection). This produces a large population of effector B cells (antibody-secreting plasma cells) and long-lived memory B cells. (Ch. 34.6)"
+  },
+  {
+    q: "Which class of antibody is the main one found in blood, can cross the placenta, and is central to most antibody-mediated immune responses?",
+    opts: ["IgA","IgE","IgM","IgG"],
+    ans: 3,
+    exp: "IgG is the main antibody circulating in blood. It binds pathogens, neutralizes toxins, activates complement, and — uniquely — can cross the placenta to protect a developing fetus with maternal antibodies. IgA is found in secretions; IgE triggers allergies; IgM is the first responder but stays in the blood. (Ch. 34.4/34.6)"
+  }
+];
+
+let qIndex = 0, score = 0, answered = false;
+function buildQuestion() {
+  if (qIndex >= questions.length) { showScore(); return; }
+  const q = questions[qIndex];
+  document.getElementById('quiz-container').innerHTML = `
+    <div class="quiz-box">
+      <div style="display:flex;justify-content:space-between;margin-bottom:.75rem;">
+        <span style="font-size:12px;color:var(--ink-3)">Question ${qIndex+1} of ${questions.length}</span>
+        <span style="font-size:12px;color:var(--ink-3)">Score: ${score}/${qIndex}</span>
+      </div>
+      <div style="height:3px;background:var(--border);border-radius:2px;margin-bottom:1rem;overflow:hidden">
+        <div style="height:3px;background:var(--red);width:${(qIndex/questions.length)*100}%;transition:width .4s;border-radius:2px"></div>
+      </div>
+      <div class="quiz-q">${q.q}</div>
+      <div class="quiz-options">
+        ${q.opts.map((o,i) => `<button class="qbtn" onclick="answerQ(${i})">${o}</button>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="qfb"></div>
+      <button class="quiz-next" id="qnext" onclick="nextQ()">Next question →</button>
+    </div>`;
+}
+function answerQ(i) {
+  if (answered) return;
+  answered = true;
+  const q = questions[qIndex];
+  document.querySelectorAll('.qbtn').forEach(b => b.disabled = true);
+  document.querySelectorAll('.qbtn')[q.ans].classList.add('correct');
+  const fb = document.getElementById('qfb');
+  if (i === q.ans) { score++; document.querySelectorAll('.qbtn')[i].classList.add('correct'); fb.className = 'quiz-feedback show ok'; }
+  else { document.querySelectorAll('.qbtn')[i].classList.add('wrong'); fb.className = 'quiz-feedback show no'; }
+  fb.textContent = (i === q.ans ? '✓ Correct! ' : '✗ Not quite. ') + q.exp;
+  document.getElementById('qnext').style.display = 'block';
+}
+function nextQ() { qIndex++; answered = false; buildQuestion(); }
+function showScore() {
+  const pct = Math.round((score/questions.length)*100);
+  const msg = pct >= 90 ? "Outstanding — textbook mastery! 🎉" : pct >= 70 ? "Strong work! Review a few sections 💪" : "Keep at it — revisit the sections above 📚";
+  document.getElementById('quiz-container').innerHTML = `
+    <div class="quiz-box quiz-score">
+      <div class="score-num">${score}<span style="font-size:1.5rem;color:var(--ink-3)">/${questions.length}</span></div>
+      <p style="font-size:1.1rem;color:var(--ink);margin:.5rem 0 .25rem">${pct}% — ${msg}</p>
+      <p>Review any tricky sections using the nav above.</p>
+      <button class="quiz-retry" onclick="qIndex=0;score=0;answered=false;buildQuestion()">Try again</button>
+    </div>`;
+}
+buildQuestion();
+</script>
+</body>
+</html>
